@@ -30,6 +30,12 @@ Call `list_improvements` once for each of `new`, `partial` and `hold`. Call
 `get_improvement` on every item that has notes, because a note may have
 changed or dropped part of the ask. Leave done improvements alone.
 
+Read every note a person wrote, from first to last. Each one that adds to,
+changes, narrows or drops part of the ask must show in the details; where
+one does not, the record is rewritten (step 4). A later note wins over an
+earlier one and over the details. Progress notes from a sweep or a build
+session are not part of the ask and stay as notes.
+
 A "### Questions" section at the bottom of the details is one an earlier
 sweep left (step 6). A question that a note or the rest of the details now
 answers is settled: treat the answer as part of the ask. One with no answer
@@ -76,10 +82,14 @@ or slowed down. Rewrite for these reasons only:
 
 - **Stale content:** it describes a page, button or record as the app no
   longer has it, or uses a name that has since changed.
+- **Notes not reflected:** a note a person wrote adds to, changes or narrows
+  the ask, and the details do not say so (step 2). Work it into What.
 - **Dropped or settled parts:** a later note decided against part of the ask,
   or answered a question the details still pose.
 - **Build instructions:** file names, URL parameters or how to build it. The
-  record says what the app should do and why, in the app's own words.
+  record says what the app should do, in the app's own words.
+- **A "### Why" section:** records carry none. Delete it; where a line in it
+  says what to build, move that line into What.
 - **Length:** repeated points, long preamble, or a title that is not one
   plain line naming the ask.
 - **Missing fields:** no icon or no type.
@@ -88,9 +98,10 @@ Keep to these limits:
 
 - Keep the requester's meaning. If you are unsure what they meant, leave the
   text and write the question under it (step 6).
-- Keep the "Why" and the "Source" sections; shorten them, do not remove them.
-- Follow `add_improvement`'s writing rule: "### What", "### Why", "### Notes"
-  and "### Source" as they apply, with the separate things to build as a task
+- Keep the "Source" section; shorten it, do not remove it.
+- Follow `add_improvement`'s writing rule, except that no record gets a
+  "### Why" section, whatever that rule says: "### What", "### Notes" and
+  "### Source" as they apply, with the separate things to build as a task
   list under What. A "### Questions" section (step 6) stays last.
 - When a question under "### Questions" has been answered, work the answer
   into What and delete the question; delete the heading with the last one.
@@ -124,7 +135,7 @@ How to split:
   the original keeps only the built parts, every task ticked, with the title
   rewritten when it no longer names what was built.
 - **Each other ask becomes a new improvement,** written to
-  `add_improvement`'s rule. It carries over the Why, the Source and the
+  `add_improvement`'s rule. It carries over the Source and the
   owner, takes its own icon and type, and names the original in Notes
   ("Split from #12"). Do not star it or set it started.
 - **Leave a trail.** Notes cannot be moved. Add a note on the original saying
