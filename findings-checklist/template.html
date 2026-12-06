@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITLE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style id="css">
+/* Layout: one reading column; a numbered ledger of items, each a row with a tick box, its number, then the detail. */
+:root {
+  --bg: #f7f4ee;
+  --panel: #efe9dd;
+  --ink: #1b2a41;
+  --muted: #5d6878;
+  --line: rgba(27, 42, 65, 0.16);
+  --accent: #8a6a3b;
+  --done: #2f6b4f;
+  --display: "Cormorant", "Iowan Old Style", Georgia, serif;
+  --body: "Jost", "Avenir Next", "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #131b29; --panel: #1b2536; --ink: #ece7dc; --muted: #a3acb9;
+    --line: rgba(236, 231, 220, 0.18); --accent: #cfa96c; --done: #7fc4a1;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131b29; --panel: #1b2536; --ink: #ece7dc; --muted: #a3acb9;
+  --line: rgba(236, 231, 220, 0.18); --accent: #cfa96c; --done: #7fc4a1;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--body); }
+main { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; display: grid; gap: 40px; }
+header { display: grid; gap: 12px; }
+.eyebrow { font: 500 12px/1.4 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 500 44px/1.05 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 500 28px/1.1 var(--display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 62ch; }
+.progress { display: grid; gap: 8px; }
+.progress-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; font-variant-numeric: tabular-nums; }
+.bar { height: 4px; background: var(--line); }
+.bar > div { height: 100%; background: var(--done); transition: width 0.2s; }
+@media (prefers-reduced-motion: reduce) { .bar > div { transition: none; } }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.fact { background: var(--bg); padding: 14px 16px; display: grid; gap: 2px; }
+.fact b { font: 500 26px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; color: var(--muted); }
+section { display: grid; gap: 16px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.sec-head span { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+li { display: grid; grid-template-columns: 22px 34px minmax(0, 1fr); gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
+li input { width: 18px; height: 18px; margin: 4px 0 0; accent-color: var(--done); cursor: pointer; }
+li input:disabled { cursor: not-allowed; }
+.num { font: 600 22px/1.2 var(--display); color: var(--accent); font-variant-numeric: tabular-nums; }
+.item { display: grid; gap: 8px; min-width: 0; }
+.item label { font-weight: 600; cursor: pointer; }
+.item p { font-size: 15px; overflow-wrap: anywhere; }
+.k { font: 500 11px/1.4 var(--body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+li.done label, li.done .item p { text-decoration: line-through; color: var(--muted); }
+li.done .num { color: var(--muted); }
+.stamp { font-size: 13px; color: var(--done); text-decoration: none !important; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.note { font-size: 14px; color: var(--muted); background: var(--panel); padding: 12px 16px; }
+.note[hidden] { display: none; }
+footer { font-size: 13px; color: var(--muted); }
+@media (max-width: 480px) { h1 { font-size: 34px; } li { grid-template-columns: 22px 26px minmax(0, 1fr); gap: 10px; } }
+</style>
+</head>
+<body>
+<main id="root"></main>
+<script id="state" type="application/json">
+{
+ "title": "TITLE",
+ "eyebrow": "SUBJECT · SOURCE · data to DATE",
+ "lede": "One or two sentences: what was reviewed and how many items.",
+ "footer": "Where the findings came from and when. Numbers stay fixed: a finished item is struck off, never renumbered.",
+ "facts": [
+  [
+   "FIGURE",
+   "what the figure counts"
+  ]
+ ],
+ "sections": [
+  {
+   "id": "a",
+   "title": "First section"
+  }
+ ],
+ "items": [
+  {
+   "n": 1,
+   "sec": "a",
+   "title": "Finding in one line",
+   "what": "What is wrong or possible, in one or two sentences.",
+   "evidence": "The number or observation that shows it.",
+   "fix": "What to do, who decides, and its size.",
+   "links": [
+    [
+     "Label",
+     "https://example.com/"
+    ]
+   ]
+  }
+ ],
+ "done": {}
+}
+</script>
+<script id="app">
+(function () {
+  var state = JSON.parse(document.getElementById("state").textContent);
+  var css = document.getElementById("css").textContent;
+  var code = document.getElementById("app").textContent;
+  var root = document.getElementById("root");
+  var api = null, timer = null, note = "";
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function line(key, text) {
+    var p = el("p");
+    p.appendChild(el("span", "k", key));
+    p.appendChild(document.createTextNode(text));
+    return p;
+  }
+  function render() {
+    root.textContent = "";
+    var total = state.items.length;
+    var doneCount = state.items.filter(function (i) { return state.done[i.n]; }).length;
+
+    var head = el("header");
+    head.appendChild(el("div", "eyebrow", state.eyebrow));
+    head.appendChild(el("h1", null, state.title));
+    head.appendChild(el("p", "lede", state.lede + " Tick an item to strike it off for everyone who opens this page."));
+    var prog = el("div", "progress");
+    var row = el("div", "progress-row");
+    row.appendChild(el("span", null, doneCount + " of " + total + " struck off"));
+    row.appendChild(el("span", null, (total - doneCount) + " open"));
+    var bar = el("div", "bar"); var fill = el("div"); fill.style.width = (100 * doneCount / total) + "%"; bar.appendChild(fill);
+    prog.appendChild(row); prog.appendChild(bar);
+    head.appendChild(prog);
+    var n = el("p", "note", note); n.hidden = !note; head.appendChild(n);
+    root.appendChild(head);
+
+    var facts = el("div", "facts");
+    (state.facts || []).forEach(function (f) { var d = el("div", "fact"); d.appendChild(el("b", null, f[0])); d.appendChild(el("span", null, f[1])); facts.appendChild(d); });
+    if ((state.facts || []).length) root.appendChild(facts);
+
+    state.sections.forEach(function (s) {
+      var items = state.items.filter(function (i) { return i.sec === s.id; });
+      if (!items.length) return;
+      var sec = el("section");
+      var sh = el("div", "sec-head");
+      sh.appendChild(el("h2", null, s.title));
+      sh.appendChild(el("span", null, "Items " + items[0].n + "–" + items[items.length - 1].n + " · " + items.filter(function (i) { return !state.done[i.n]; }).length + " open"));
+      sec.appendChild(sh);
+      var ol = el("ol");
+      items.forEach(function (i) {
+        var done = state.done[i.n];
+        var li = el("li", done ? "done" : "");
+        var cb = el("input"); cb.type = "checkbox"; cb.id = "item-" + i.n; cb.checked = !!done;
+        cb.setAttribute("aria-label", "Strike off item " + i.n);
+        cb.addEventListener("change", function () { toggle(i.n, cb.checked); });
+        li.appendChild(cb);
+        li.appendChild(el("div", "num", String(i.n)));
+        var body = el("div", "item");
+        var lab = el("label", null, i.title); lab.htmlFor = cb.id; body.appendChild(lab);
+        body.appendChild(el("p", null, i.what));
+        if (i.evidence) body.appendChild(line("Evidence", i.evidence));
+        if (i.fix) body.appendChild(line("Fix", i.fix));
+        var links = el("div", "links");
+        i.links.forEach(function (l) {
+          if (l[1].indexOf("https://") !== 0) return;
+          var a = el("a", null, l[0]); a.href = l[1]; a.target = "_blank"; a.rel = "noopener"; links.appendChild(a);
+        });
+        body.appendChild(links);
+        if (done) body.appendChild(el("div", "stamp", "Struck off " + done));
+        li.appendChild(body);
+        ol.appendChild(li);
+      });
+      sec.appendChild(ol);
+      root.appendChild(sec);
+    });
+    root.appendChild(el("footer", null, state.footer));
+  }
+
+  function toggle(n, on) {
+    if (on) state.done[n] = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    else delete state.done[n];
+    note = api ? "" : "This tick is not saved: this view cannot save changes.";
+    render();
+    if (!api) return;
+    clearTimeout(timer);
+    timer = setTimeout(save, 900);
+  }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function build() {
+    var json = JSON.stringify(state).replace(/</g, "\\u003c");
+    var open = "<scr" + "ipt", close = "</scr" + "ipt>";
+    return "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>" + esc(state.title) + "</title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link href=\"https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Jost:wght@400;500;600&display=swap\" rel=\"stylesheet\">\n<style id=\"css\">" + css + "</style>\n</head>\n<body>\n<main id=\"root\"></main>\n" + open + " id=\"state\" type=\"application/json\">\n" + json + "\n" + close + "\n" + open + " id=\"app\">" + code + close + "\n</body>\n</html>\n";
+  }
+  function save() {
+    api.publish(build()).catch(function (e) {
+      var m = String((e && (e.code || e.message)) || e);
+      note = /conflict/.test(m) ? "Someone else changed the list at the same moment; reloading theirs." : "Could not save that tick (" + m + "). You may only have view access.";
+      render();
+    });
+  }
+
+  render();
+  if (window.claude && window.claude.use) {
+    window.claude.use("artifact").then(function (a) { api = a; });
+  }
+})();
+</script>
+</body>
+</html>
