@@ -26,7 +26,8 @@ files a new improvement only when it splits an existing one (step 5).
 
 ## 2. Read the open list
 
-Call `list_improvements` once for each of `new`, `partial` and `hold`. Call
+Call `list_improvements` once for each of `new`, `start`, `partial` and
+`hold`. Call
 `get_improvement` on every item that has notes, because a note may have
 changed or dropped part of the ask. Leave done improvements alone.
 
@@ -41,11 +42,13 @@ sweep left (step 6). A question that a note or the rest of the details now
 answers is settled: treat the answer as part of the ask. One with no answer
 is still open: leave it and do not ask it again.
 
-Where the app's entries carry `started` (CJ hub does), a record with
-`started: true` is one someone is working on now, in `start` or `partial`.
-The `start` list is `/start-improvements`' work and the sweep does not read
-it; a started record in `partial` the sweep does read, with the limits in
-steps 3 to 5.
+A **started record** is one someone is working on now or has picked to work
+on next: any record in `start`, and any record whose entry carries
+`started: true` (in `start` or `partial`). Building the `start` list is
+`/start-improvements`' work, so the sweep reads a started record only to
+close what has already shipped, with the limits in steps 3 to 6: it is
+completed when shipped or overtaken, takes a note when partly built, and is
+otherwise left as it is, never rewritten, split or moved to another status.
 
 ## 3. Check each one against the code
 
@@ -65,12 +68,13 @@ Built means the team can use it in the app today. Work that is in the code
 but not usable on its own (a table with no page, a page nothing links to)
 counts as not built; when that is all there is, the verdict is Not started.
 
-The sweep leaves no record in `partial`. A partly built record is split
-(step 5): the original is cut down to what is built and completed, and what
-is left moves to a new improvement. This includes records already in
-`partial` when the sweep starts, except a started one: someone is building
-the rest now, so it stays in `partial` and the sweep only adds a note on
-what is built.
+The sweep leaves no record in `partial` but a started one. A partly built
+record is split (step 5): the original is cut down to what is built and
+completed, and what is left moves to a new improvement. This includes
+records already in `partial` when the sweep starts. The exception is a
+started record: someone is building the rest, so it stays in the status it
+has (`start` or `partial`) and the sweep only adds a note on what is built.
+A started record with nothing built is left alone, with no note.
 
 When you cannot tell, leave the item as it is and write the question into
 its details (step 6).
@@ -182,7 +186,9 @@ then.
   file names, no code.
   Completing a started record turns its switch off.
 - **Partly built:** apply it as a split, below. The closing note on the
-  original covers only what shipped. Never set status `partial`.
+  original covers only what shipped. Never set status `partial`. A started
+  record is not split: `add_improvement_note` saying what is built so far,
+  and its status stays.
 - **Overtaken:** complete it with a note saying why, naming the improvement
   that covers it when there is one.
 - **Rewrite:** `update_improvement` with the new title, details, icon or
