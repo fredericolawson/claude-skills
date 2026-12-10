@@ -1,6 +1,6 @@
 ---
-name: findings-checklist
-description: Publish the findings of a discovery session (an audit, a review, a report, a bug hunt, a list of opportunities) as a private Claude artifact where every item has a numeric reference and can be ticked to strike it off. Use when asked to "put this in an artifact so we can strike items off", for a "findings checklist", or when a review ends in a list of items to work through over several sessions. Not for a plan of work inside one session (use the task list) and not for a dashboard of figures.
+name: artefact-checklist
+description: Publish the findings of a discovery session (an audit, a review, a report, a bug hunt, a list of opportunities) as a private Claude artifact where every item has a numeric reference and can be ticked to strike it off. Use when asked to "put this in an artifact so we can strike items off", for an "artefact checklist" or a "findings checklist", or when a review ends in a list of items to work through over several sessions. Not for a plan of work inside one session (use the task list) and not for a dashboard of figures.
 argument-hint: "[what to list, or the artifact to update]"
 ---
 
