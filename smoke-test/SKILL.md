@@ -23,7 +23,7 @@ redirect's status code) is checked with `curl`, and reported with the rest.
 
 ## 2. Read the repo's rules
 
-The repo's own instructions (`CLAUDE.md` and any file it names for smoke
+The repo's own instructions (`AGENTS.md` and any file it names for smoke
 tests) take precedence over this skill. Take from them:
 
 - the production origin;

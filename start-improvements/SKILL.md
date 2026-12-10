@@ -58,7 +58,7 @@ you will build), then begin. This is a statement, not a question.
 Before writing code for a record:
 
 - Work in the repo the record is about. For Rushe and Lifted that may be the
-  web repo, the iOS repo or both. Read that repo's `CLAUDE.md` and the rules
+  web repo, the iOS repo or both. Read that repo's `AGENTS.md` and the rules
   file for the area before planning.
 - Check the app as it is now. If the whole ask is already built and usable,
   write no code: complete the record (step 6) and move on. If part is built,
@@ -95,10 +95,10 @@ One record at a time, one commit per record:
 
 - Build the whole ask, every task under What. Follow the repo's own rules
   for style, tests, error handling and migrations.
-- Verify the way the repo's `CLAUDE.md` says (typecheck, lint, tests, build,
+- Verify the way the repo's `AGENTS.md` says (typecheck, lint, tests, build,
   a live read). Fix what fails before committing. No browser check unless
   the repo asks for one.
-- Commit and push as the repo's `CLAUDE.md` says. The commit message names
+- Commit and push as the repo's `AGENTS.md` says. The commit message names
   the improvement number.
 - A failure in one record does not stop the run. Revert what does not work,
   note what happened, and go on to the next.
